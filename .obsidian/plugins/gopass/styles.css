@@ -1,0 +1,64 @@
+.gopass-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  padding: 0 var(--size-2-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background-color: var(--background-secondary);
+  font-size: var(--font-smaller);
+  line-height: 1.5;
+  vertical-align: baseline;
+  max-width: 100%;
+}
+
+.gopass-ref-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gopass-ref-value {
+  font-family: var(--font-monospace);
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}
+
+.gopass-ref.is-revealed .gopass-ref-value {
+  color: var(--text-normal);
+  letter-spacing: normal;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.gopass-ref.is-loading {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.gopass-ref .gopass-ref-button {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: var(--size-2-1);
+  box-shadow: none;
+  background: none;
+  color: var(--icon-color);
+}
+
+.gopass-ref .gopass-ref-button:hover {
+  color: var(--icon-color-hover);
+  background-color: var(--background-modifier-hover);
+}
+
+.gopass-ref .gopass-ref-button .svg-icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+@media print {
+  .gopass-ref-value {
+    visibility: hidden;
+  }
+}

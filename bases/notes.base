@@ -1,0 +1,104 @@
+filters:
+  and:
+    - file.ext == "md"
+    - not:
+        - or:
+            - file.inFolder("templates")
+            - file.inFolder("commands")
+            - file.inFolder("skill")
+formulas:
+  updated_ago: if(updated, updated.relative(), "")
+  link_count: file.links.length
+properties:
+  file.name:
+    displayName: Note
+  note.type:
+    displayName: Type
+  note.status:
+    displayName: Status
+  note.project:
+    displayName: Project
+  note.area:
+    displayName: Area
+  note.updated:
+    displayName: Updated
+  note.created:
+    displayName: Created
+  formula.updated_ago:
+    displayName: Last update
+  formula.link_count:
+    displayName: Links
+  file.folder:
+    displayName: Folder
+views:
+  - type: table
+    name: Recently updated
+    order:
+      - file.name
+      - type
+      - project
+      - status
+      - updated
+      - formula.updated_ago
+    sort:
+      - property: updated
+        direction: DESC
+    limit: 50
+  - type: table
+    name: By project
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Stale (90+ days)
+    filters:
+      and:
+        - updated < today() - "90d"
+        - status != "archived"
+        - type != "log"
+    order:
+      - file.name
+      - type
+      - project
+      - updated
+      - formula.updated_ago
+    sort:
+      - property: updated
+        direction: ASC
+  - type: table
+    name: Missing frontmatter
+    filters:
+      or:
+        - "!note.title"
+        - "!note.type"
+        - "!note.status"
+        - "!note.created"
+        - "!note.updated"
+    order:
+      - file.name
+      - file.folder
+      - type
+      - status
+      - created
+      - updated
+  - type: table
+    name: Fewer than 2 links
+    filters:
+      and:
+        - file.links.length < 2
+    order:
+      - file.name
+      - file.folder
+      - type
+      - formula.link_count
+    sort:
+      - property: formula.link_count
+        direction: ASC

@@ -1,0 +1,66 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - type == "feature"
+        - type == "decision"
+    - not:
+        - file.inFolder("templates")
+properties:
+  file.name:
+    displayName: Note
+  note.title:
+    displayName: Title
+  note.type:
+    displayName: Type
+  note.status:
+    displayName: Status
+  note.project:
+    displayName: Project
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Active features
+    filters:
+      and:
+        - type == "feature"
+        - status == "active" || status == "draft"
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: All features
+    filters:
+      and:
+        - type == "feature"
+    order:
+      - file.name
+      - title
+      - project
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Decisions
+    filters:
+      and:
+        - type == "decision"
+    order:
+      - file.name
+      - title
+      - project
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

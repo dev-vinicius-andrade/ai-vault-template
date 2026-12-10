@@ -1,0 +1,57 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "log"
+formulas:
+  created_ago: if(created, created.relative(), "")
+properties:
+  file.name:
+    displayName: Log
+  note.title:
+    displayName: Title
+  note.project:
+    displayName: Project
+  note.area:
+    displayName: Area
+  note.created:
+    displayName: Date
+  formula.created_ago:
+    displayName: When
+views:
+  - type: table
+    name: Latest
+    order:
+      - file.name
+      - title
+      - project
+      - created
+      - formula.created_ago
+    sort:
+      - property: created
+        direction: DESC
+    limit: 50
+  - type: table
+    name: By project
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Last 7 days
+    filters:
+      and:
+        - created >= today() - "7d"
+    order:
+      - file.name
+      - title
+      - project
+      - created
+    sort:
+      - property: created
+        direction: DESC

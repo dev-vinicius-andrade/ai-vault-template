@@ -1,0 +1,38 @@
+services:
+  ai-vault:
+    build:
+      context: ..
+      dockerfile: mcp-server/Dockerfile
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - vault-data:/data/vault
+    environment:
+      # Core settings
+      - VAULT_BACKEND=${VAULT_BACKEND:-filesystem}
+      - VAULT_DIR=/data/vault
+      - API_PORT=${API_PORT:-8000}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      # Git backend (pass through if set)
+      - VAULT_GIT_REMOTE
+      - VAULT_GIT_BRANCH
+      - VAULT_GIT_TOKEN
+      - VAULT_GIT_USER
+      - VAULT_GIT_EMAIL
+      - VAULT_GIT_SYNC_INTERVAL
+      - VAULT_GIT_CONFLICT_STRATEGY
+      # S3 backend (pass through if set)
+      - VAULT_S3_BUCKET
+      - VAULT_S3_PREFIX
+      - VAULT_S3_REGION
+      - VAULT_S3_ENDPOINT
+      - VAULT_S3_SYNC_INTERVAL
+      - VAULT_S3_CONFLICT_STRATEGY
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+    stdin_open: true  # Required for MCP stdio transport
+    tty: true         # Required for MCP stdio transport
+    restart: unless-stopped
+
+volumes:
+  vault-data:

@@ -1,0 +1,43 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("permanent")
+formulas:
+  link_count: file.links.length
+properties:
+  file.name:
+    displayName: Note
+  note.title:
+    displayName: Title
+  note.tags:
+    displayName: Tags
+  note.created:
+    displayName: Created
+  note.updated:
+    displayName: Updated
+  formula.link_count:
+    displayName: Links
+views:
+  - type: table
+    name: Newest
+    order:
+      - file.name
+      - title
+      - tags
+      - created
+      - formula.link_count
+    sort:
+      - property: created
+        direction: DESC
+    columnSize:
+      note.tags: 586
+  - type: table
+    name: Recently updated
+    order:
+      - file.name
+      - title
+      - tags
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

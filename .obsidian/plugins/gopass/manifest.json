@@ -1,0 +1,9 @@
+{
+  "id": "gopass",
+  "name": "Gopass",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Masked inline references to gopass secrets. Notes store only the entry path; the value is read from gopass on click.",
+  "author": "Vinicius Andrade",
+  "isDesktopOnly": true
+}

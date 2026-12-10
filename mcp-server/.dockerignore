@@ -1,0 +1,13 @@
+.git
+.obsidian
+.github
+*.md
+!README.md
+webui/node_modules
+webui/dist
+__pycache__
+*.pyc
+.venv
+tests
+mcp-server/.venv
+mcp-server/__pycache__

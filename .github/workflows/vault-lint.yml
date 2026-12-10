@@ -1,0 +1,25 @@
+name: Vault lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vault-lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # Errors fail the job. Warnings show as annotations and in the log.
+      - name: Lint notes against CLAUDE.md rules
+        run: python3 scripts/lint-vault.py --github

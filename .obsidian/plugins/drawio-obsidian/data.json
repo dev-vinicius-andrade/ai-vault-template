@@ -1,0 +1,11 @@
+{
+  "welcomeComplete": false,
+  "theme": {
+    "dark": true,
+    "layout": "full"
+  },
+  "drawing": {
+    "sketch": true
+  },
+  "cssSnippets": []
+}

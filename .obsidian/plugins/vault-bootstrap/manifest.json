@@ -1,0 +1,9 @@
+{
+  "id": "vault-bootstrap",
+  "name": "Vault Bootstrap",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Installs the community plugins listed in plugins.json that are missing from this machine, from their GitHub releases. Lets the vault skip committing large plugins.",
+  "author": "ai-vault",
+  "isDesktopOnly": false
+}

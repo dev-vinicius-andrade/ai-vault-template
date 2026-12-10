@@ -1,0 +1,10 @@
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+.DS_Store
+Thumbs.db
+# Large community plugins: not committed, the vault-bootstrap plugin downloads them on open
+# (list: .obsidian/plugins/vault-bootstrap/plugins.json). Their settings (data.json) stay tracked.
+.obsidian/plugins/drawio-obsidian/*
+!.obsidian/plugins/drawio-obsidian/data.json

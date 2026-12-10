@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #f5f5f5;
+  --color-on-primary: #222222;
+  --color-secondary: #b4b96b;
+  --color-bg: #121212;
+  --color-surface: #222222;
+  --color-surface-raised: #2a2a2a;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #8e9291;
+  --color-border: #2a2a2a;
+  --color-error: #ff4d4d;
+  --color-warning: #b3a24b;
+  --color-success: #b3bb4b;
+  --color-info: #4b9bb3;
+  --color-input-bg: #222930;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-input: 15px;
+  --radius-card: 12px;
+  --radius-button: 8px;
+}
+
+* {
+  font-family: var(--font-mono);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Markdown editor overrides for dark mode */
+.w-md-editor {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+
+.w-md-editor-toolbar {
+  border-bottom: 1px solid var(--color-border) !important;
+  background: var(--color-surface-raised) !important;
+}
+
+.w-md-editor-content {
+  min-height: 300px !important;
+  background: var(--color-surface) !important;
+}
+
+.w-md-editor-text-pre > code,
+.w-md-editor-text-input {
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+  font-family: var(--font-mono) !important;
+}
+
+.wmde-markdown {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-mono) !important;
+}
+
+/* Select dropdown styling for dark backgrounds */
+select option {
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+}
